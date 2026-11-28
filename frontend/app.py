@@ -127,18 +127,20 @@ if st.button("Submit", type="primary"):
                 if response_type == "Answer only":
 
                     st.subheader("Answer")
-                    st.write(result["answer"])
-
+                    #st.write(result["answer"])
+                    st.markdown(result["answer"].replace("$", "\\$"))   # escape $ so Streamlit does not render prices as maths
                 # -- Answer + Relevant Chunks -------------------
                 else:
 
                     st.subheader("Answer")
-                    st.write(result["answer"])
+                    #st.write(result["answer"])
+                    st.markdown(result["answer"].replace("$", "\\$"))   # escape $ so Streamlit does not render prices as maths
 
                     st.subheader("Relevant Chunks")
                     for i, chunk in enumerate(result["relevant_chunks"], start=1):
                         with st.expander(f"Chunk {i}"):
-                            st.write(chunk)
+                            #st.write(chunk)
+                            st.text(chunk)   # plain text: keeps line breaks and $ signs
 
             else:
                 st.error(
